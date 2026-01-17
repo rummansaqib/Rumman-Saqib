@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rumman Saqib | Web Developer & AI Student</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  /* Dark Mode Colors */
+  --bg-dark: linear-gradient(135deg,#0b0f1f,#1a2233);
+  --bg-card-dark: #1e2a38;
+  --text-dark-mode: #ffffff;
+  --btn-dark: #3eb489;
+  --btn-hover-dark: #22c55e;
+  --skill-bg-dark: #1e6f5c; /* blue for skill boxes in dark mode */
+
+  /* Light Mode Colors */
+  --bg-light: #ffffff;
+  --bg-card-light: #fdf6e3;
+  --text-light-mode: #111111;
+  --btn-light: #d4af37;
+  --btn-hover-light: #bfa034;
+  --skill-bg-light: #fdf6e3; /* gold for skill boxes in light mode */
+}
+
+/* ===== BASE ===== */
+* {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif;}
+body {
+  background: var(--bg-dark);
+  color: var(--text-dark-mode);
+  scroll-behavior: smooth;
+  transition: all 0.3s ease;
+}
+h1,h2,h3,h4{color: var(--btn-dark);}
+section{padding:60px 20px; max-width:1100px; margin:auto;}
+.grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+.card{background: var(--bg-card-dark); padding:20px; border-radius:10px; transition:0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.card:hover{transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.5);}
+.skills span{display:block; background: var(--skill-bg-dark); padding:10px; margin:6px 0; border-radius:5px; font-size:14px; color:white;}
+footer{text-align:center; padding:20px; background:#020617; font-size:14px;}
+
+/* ===== HEADER ===== */
+.announcement{
+  text-align:center;
+  padding:10px 0;
+  background:#22c55e;
+  color:#fff;
+  font-weight:bold;
+}
+header{
+  text-align:center;
+  padding:80px 20px;
+  background: var(--bg-dark);
+  position: relative;
+  transition: all 0.3s ease;
+}
+header h1{font-size:48px;}
+header p{font-size:18px; margin:10px 0 30px;}
+header .btn-group{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:20px;}
+.btn{
+  display:inline-block;
+  padding:12px 25px;
+  margin:5px;
+  background: var(--btn-dark);
+  color: var(--text-dark-mode);
+  border-radius:6px;
+  font-weight:bold;
+  transition:0.3s;
+}
+.btn:hover{transform:translateY(-2px); background: var(--btn-hover-dark);}
+.outline{
+  background:transparent;
+  border:2px solid var(--btn-dark);
+  color: var(--btn-dark);
+}
+header .toggle{
+  position:absolute;
+  top:20px; right:20px;
+  padding:8px 12px;
+  border-radius:5px;
+  border:none;
+  cursor:pointer;
+  background: var(--btn-dark);
+  color: var(--text-dark-mode);
+  font-weight:bold;
+  transition:0.3s;
+}
+header .toggle:hover{background: var(--btn-hover-dark);}
+
+/* ===== MOBILE ===== */
+@media (max-width:768px){
+  header h1{font-size:36px;}
+  header p{font-size:16px;}
+  header .btn-group{flex-direction:column;}
+}
+
+/* ===== LIGHT MODE ===== */
+body.light{
+  background: var(--bg-light);
+  color: var(--text-light-mode);
+}
+body.light .card{
+  background: var(--bg-card-light);
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+body.light header{
+  background: var(--bg-light);
+}
+body.light .btn{
+  background: var(--btn-light);
+  color: var(--text-light-mode);
+}
+body.light .btn:hover{background: var(--btn-hover-light);}
+body.light .outline{
+  color: var(--btn-light);
+  border:2px solid var(--btn-light);
+}
+body.light h1,h2,h3,h4{color:#d4af37;}
+body.light .skills span{
+  background: var(--skill-bg-light);
+  color: #111;
+}
+</style>
+</head>
+<body>
+
+<div class="announcement">
+Check my live website here → <a href="https://rummansaqib.github.io/Ch-Nouman-Autos-Decoration/" target="_blank" style="color:white; text-decoration:underline;">Live Project</a>
+</div>
+
+<header>
+<h1>Rumman Saqib</h1>
+<p>Web Developer | AI Undergraduate | Problem Solver</p>
+
+<!-- Buttons group -->
+<div class="btn-group">
+<a href="https://rummansaqib.github.io/Ch-Nouman-Autos-Decoration/" class="btn" target="_blank">Live Project</a>
+<a href="#projects" class="btn">View Projects</a>
+<a href="#contact" class="btn outline">Contact</a>
+</div>
+
+<!-- Dark/Light toggle -->
+<button class="toggle" onclick="toggleTheme()">Dark / Light Mode</button>
+</header>
+
+<section>
+<h2>About</h2>
+<p style="text-align:center;max-width:800px;margin:auto;line-height:1.6;">
+Motivated Bachelor of Artificial Intelligence student at Arid University (UIIT Rawalpindi). Strong foundation in web development, programming, networking, and software systems. Experienced in building real-world applications and delivering reliable digital solutions.
+</p>
+</section>
+
+<section>
+<h2>Skills</h2>
+<div class="grid skills">
+<div class="card">
+<h4>Programming</h4>
+<span>Python</span>
+<span>C++</span>
+<span>C</span>
+<span>Assembly</span>
+</div>
+<div class="card">
+<h4>Web Development</h4>
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>PHP</span>
+<span>WordPress</span>
+<span>MySQL</span>
+</div>
+<div class="card">
+<h4>Tools</h4>
+<span>GitHub</span>
+<span>Microsoft Office</span>
+<span>Spyder</span>
+<span>Jira</span>
+<span>ChatGPT</span>
+<span>Arduino</span>
+</div>
+<div class="card">
+<h4>Other</h4>
+<span>AI & Machine Learning (Basic)</span>
+<span>Data Structures</span>
+<span>Agile Methodology</span>
+<span>Cisco Packet Tracer</span>
+<span>Cyber Security</span>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+
+<div class="card">
+<h3>J.A.R.V.I.S Voice Assistant</h3>
+<p>Python desktop assistant using speech recognition and text-to-speech for automation.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>E-Commerce Website</h3>
+<p>Full-stack website with cart, checkout, authentication and database.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>Meeting Scheduler Web App</h3>
+<p>Calendar-based scheduling system with role management.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>Hospital Network Design</h3>
+<p>Network simulation using Cisco Packet Tracer with VLANs and security.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>Voting System (C++)</h3>
+<p>Desktop application for secure vote management.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+<div class="card">
+<h3>Library Management System</h3>
+<p>Console application for record management and tracking.</p>
+<a class="btn" href="https://github.com/rummansaqib" target="_blank">View Project</a>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>Education</h2>
+<div class="grid">
+<div class="card">
+<h4>Bachelor of Artificial Intelligence</h4>
+<p>Arid University (UIIT Rawalpindi)</p>
+<p>2023 – 2026</p>
+</div>
+<div class="card">
+<h4>ICS</h4>
+<p>F.G. Sir Syed College</p>
+<p>2020 – 2023</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Experience</h2>
+<div class="grid">
+<div class="card">
+<h4>Planning Member – PAFLA</h4>
+<p>Organized events and digital learning programs.</p>
+</div>
+<div class="card">
+<h4>Volunteer – PAK-AID</h4>
+<p>Social work and technical event support.</p>
+</div>
+<div class="card">
+<h4>Social Media Manager – Hamail Enterprises</h4>
+<p>Managed content, branding, and engagement.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<div style="text-align:center;">
+<a class="btn" href="mailto:Rummansaqib@gmail.com">Email</a>
+<a class="btn" href="https://github.com/rummansaqib/" target="_blank">GitHub</a>
+<a class="btn" href="https://wa.me/923005831160" target="_blank">WhatsApp</a>
+</div>
+</section>
+
+<footer>
+© 2026 Rumman Saqib | Portfolio Website
+</footer>
+
+<script>
+// ===== DARK/LIGHT MODE =====
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+</script>
+
+</body>
+</html>
